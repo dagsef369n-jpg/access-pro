@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -22,311 +23,107 @@
       }
     }
   </script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("access_pro_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    })();
+  </script>
 </head>
-<body class="bg-gradient-to-b from-slate-50 via-indigo-50/25 to-slate-100 min-h-screen text-slate-800 font-sans antialiased flex flex-col">
+<body class="bg-gradient-to-b from-slate-50 via-indigo-50/25 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 min-h-screen text-slate-800 dark:text-slate-100 font-sans antialiased flex flex-col transition-colors duration-200">
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="1000191293.jpg" alt="Access Pro ET Logo" class="h-12 w-auto object-contain rounded-md" />
-        <div>
-          <span class="text-xl font-bold tracking-tight text-slate-900 block leading-tight">Access Pro <span class="text-xs ml-0.5">🇪🇹</span></span>
-          <span class="text-xs text-indigo-600 font-medium tracking-wide">Smarter Access. Better Deals.</span>
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="1000191293.jpg" alt="Access Pro ET Logo" class="h-12 w-auto object-contain rounded-md shrink-0" />
+        <div class="truncate">
+          <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white block leading-tight truncate">
+            Access Pro <span class="text-xs ml-0.5">🇪🇹</span>
+          </span>
+          <span class="text-xs text-indigo-600 dark:text-indigo-400 font-medium tracking-wide block truncate">
+            Smarter Access. Better Deals.
+          </span>
         </div>
       </div>
-      <a href="https://t.me/DSD369" target="_blank" rel="noopener noreferrer" 
-         class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-all shadow hover:shadow-indigo-500/25 active:scale-95">
-        <i class="fa-brands fa-telegram text-base"></i>
-        <span>Contact Admin</span>
-      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle night and day mode"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition active:scale-95">
+          <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+        </button>
+
+        <a href="https://t.me/DSD369" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-all shadow hover:shadow-indigo-500/25 active:scale-95">
+          <i class="fa-brands fa-telegram text-base"></i>
+          <span>Contact Admin</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-5xl mx-auto px-4 pt-12 pb-8 text-center">
-    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 mb-4 border border-indigo-200">
-      <i class="fa-solid fa-bolt-lightning text-amber-500"></i> Limited Offer · Only for 2 Days
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 text-center">
+    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 mb-4 border border-indigo-200 dark:border-indigo-800/70">
+      <i class="fa-solid fa-bolt-lightning text-amber-500"></i> Limited Offer · All Plans 2,000+ ETB
     </span>
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight">
       የላቀ ሶፍትዌር በተመጣጣኝ ዋጋ
     </h1>
-    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mt-3">
-      Premium Software at Affordable Prices. Get genuine licenses and subscriptions delivered instantly.
+
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mt-3">
+      Premium Software at Affordable Prices. Browse AI tools, creative suites, developer platforms, streaming, and VPNs with instant setup via <span class="font-semibold text-indigo-600 dark:text-indigo-400">@DSD369</span>.
     </p>
 
-    <div class="mt-8 grid grid-cols-3 gap-3 max-w-xl mx-auto text-xs sm:text-sm font-semibold text-slate-700">
-      <div class="flex items-center justify-center gap-2 p-3 bg-white rounded-xl shadow-xs border border-slate-200/80">
-        <i class="fa-solid fa-shield-check text-indigo-600"></i> 100% Genuine
+    <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <i class="fa-solid fa-shield-check text-indigo-600 dark:text-indigo-400"></i> 100% Genuine
       </div>
-      <div class="flex items-center justify-center gap-2 p-3 bg-white rounded-xl shadow-xs border border-slate-200/80">
-        <i class="fa-solid fa-truck-fast text-indigo-600"></i> Instant Delivery
+      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <i class="fa-solid fa-truck-fast text-indigo-600 dark:text-indigo-400"></i> Instant Delivery
       </div>
-      <div class="flex items-center justify-center gap-2 p-3 bg-white rounded-xl shadow-xs border border-slate-200/80">
-        <i class="fa-solid fa-headset text-indigo-600"></i> 24/7 Support
+      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <i class="fa-solid fa-headset text-indigo-600 dark:text-indigo-400"></i> 24/7 Support
       </div>
     </div>
   </section>
 
+  <!-- Filter & Search Bar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 w-full">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between transition-colors duration-200">
+      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div class="relative min-w-0 sm:w-72">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" type="text" placeholder="Search tools (ChatGPT, Canva, VPN...)"
+                 class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15" />
+        </div>
+        <span id="product-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap text-center sm:text-right"></span>
+      </div>
+    </div>
+    <p id="sheet-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 px-1"></p>
+  </section>
+
   <!-- Pricing Grid -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-      <!-- Gemini Pro -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 mb-4 text-2xl">
-            <i class="fa-solid fa-sparkles"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Gemini Pro</h2>
-          <span class="inline-block bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">18 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,200 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $10</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Advanced multimodal reasoning</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Long context window support</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Gemini%20Pro%20(18%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- ChatGPT Plus -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-4 text-2xl">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">ChatGPT Plus</h2>
-          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">1 Month</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,000 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $8</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> GPT-4o & GPT-o1 access</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> DALL·E 3 & Web browsing</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20ChatGPT%20Plus%20(1%20Month)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Coursera Plus -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-4 text-2xl">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Coursera Plus</h2>
-          <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">12 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,200 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $12</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Unlimited certificates</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Google, IBM, Stanford courses</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Coursera%20Plus%20(12%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Notion Plus -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-900 mb-4 text-2xl">
-            <i class="fa-solid fa-book-bookmark"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Notion Plus</h2>
-          <span class="inline-block bg-slate-100 text-slate-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">12 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,000 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $8</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Unlimited blocks & file uploads</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Team collaboration & history</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Notion%20Plus%20(12%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- ElevenLabs -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 mb-4 text-2xl">
-            <i class="fa-solid fa-waveform-lines"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">ElevenLabs</h2>
-          <span class="inline-block bg-violet-100 text-violet-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">12 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,300 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $12</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ultra-realistic AI voice cloning</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Commercial license included</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20ElevenLabs%20(12%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- CapCut Pro -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 mb-4 text-2xl">
-            <i class="fa-solid fa-video"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">CapCut Pro</h2>
-          <span class="inline-block bg-cyan-100 text-cyan-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">1 Month</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,000 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $8</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 4K 60fps export & transitions</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Auto captions & Chroma key</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20CapCut%20Pro%20(1%20Month)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Canva Pro -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-600 mb-4 text-2xl">
-            <i class="fa-solid fa-palette"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Canva Pro</h2>
-          <span class="inline-block bg-teal-100 text-teal-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">3 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">1,500 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $10</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Background remover & magic resize</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Premium brand kits & templates</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Canva%20Pro%20(3%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Netflix Premium -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center text-red-600 mb-4 text-2xl">
-            <i class="fa-solid fa-film"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Netflix Premium</h2>
-          <span class="inline-block bg-red-100 text-red-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">1 Month</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">950 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $7</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ultra HD 4K streaming</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Up to 5 profiles supported</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Netflix%20Premium%20(1%20Month)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Supabase Pro -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 mb-4 text-2xl">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Supabase Pro</h2>
-          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">12 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">7,545 ETB</span>
-            <span class="text-sm font-medium text-slate-500"> / $45</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Production Postgres database</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Daily backups & 8GB egress</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Supabase%20Pro%20(12%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
-      <!-- Replit Core -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
-        <div class="p-6">
-          <div class="h-12 w-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 mb-4 text-2xl">
-            <i class="fa-solid fa-code"></i>
-          </div>
-          <h2 class="text-lg font-bold text-slate-900 leading-snug">Replit Core</h2>
-          <span class="inline-block bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-0.5 rounded-md mt-1 mb-4">12 Months</span>
-          <div class="mb-4">
-            <span class="text-2xl font-black text-slate-950">6,500 ETB</span>
-          </div>
-          <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-3">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Advanced AI code completions</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> High-speed cloud workspaces</li>
-          </ul>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="https://t.me/DSD369?text=Hello%2C%20I%20want%20to%20buy%20Replit%20Core%20(12%20Months)" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-            <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
-          </a>
-        </div>
-      </div>
-
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow w-full">
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <i class="fa-solid fa-box-open text-3xl text-slate-400 mb-3"></i>
+      <p class="text-slate-700 dark:text-slate-200 font-semibold">No matching software found</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try another keyword or switch categories.</p>
     </div>
   </main>
 
   <!-- Telegram Banner CTA -->
   <section class="max-w-4xl mx-auto px-4 py-8 w-full">
-    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-3xl p-8 text-center text-white shadow-xl flex flex-col items-center">
+    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-700 dark:to-blue-800 rounded-3xl p-8 text-center text-white shadow-xl flex flex-col items-center">
       <h3 class="text-2xl sm:text-3xl font-bold mb-2">Ready to place an order?</h3>
       <p class="text-indigo-100 text-sm sm:text-base max-w-lg mb-6">
         Click below to contact us directly via Telegram at @DSD369 for instant setup and payment verification.
@@ -340,12 +137,344 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-6 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-auto transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 Access Pro ET 🇪🇹. All rights reserved.</p>
-      <p class="font-medium text-slate-600">Smarter Access. Better Deals. Only on Access Pro.</p>
+      <p class="font-medium text-slate-600 dark:text-slate-300">Smarter Access. Better Deals. Only on Access Pro.</p>
     </div>
   </footer>
 
+  <script>
+    // =========================================================================
+    // NO-CODE GOOGLE SHEETS CONNECTION
+    // 1. Create a Google Sheet with columns:
+    //    name | category | duration | price_etb | usd_label | feature_1 | feature_2 | status
+    // 2. File -> Share -> Publish to web -> Select CSV -> Copy link
+    // 3. Paste the CSV URL below (leave empty "" to use the built-in catalog)
+    // =========================================================================
+    const GOOGLE_SHEET_CSV_URL = "";
+    const MIN_PRICE_ETB = 2001; // Ensures all displayed prices stay strictly above 2,000 ETB
+
+    const CATEGORIES = [
+      "All",
+      "AI & Models",
+      "Design & Video",
+      "Dev & Cloud",
+      "Study & Productivity",
+      "Streaming & Social",
+      "VPN & Accounts"
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { name: "Gemini Pro", category: "AI & Models", duration: "18 Months", price_etb: 2800, usd_label: "$22", feature_1: "Advanced multimodal reasoning", feature_2: "Long context window support", status: "Available" },
+      { name: "ChatGPT Plus", category: "AI & Models", duration: "1 Month", price_etb: 2400, usd_label: "$19", feature_1: "Priority GPT access & reasoning", feature_2: "Image generation & web search", status: "Available" },
+      { name: "Claude Pro", category: "AI & Models", duration: "1 Month", price_etb: 2600, usd_label: "$20", feature_1: "High-context writing & coding", feature_2: "Artifacts & project workspaces", status: "Available" },
+      { name: "Grok", category: "AI & Models", duration: "1 Month", price_etb: 2500, usd_label: "$20", feature_1: "Real-time search & reasoning", feature_2: "Fast image & research tools", status: "Available" },
+      { name: "API-GPT", category: "Dev & Cloud", duration: "Credits / Plan", price_etb: 2300, usd_label: "$18", feature_1: "API key access for apps & bots", feature_2: "Flexible usage limits", status: "Available" },
+      { name: "Veo3 Ultra +", category: "Design & Video", duration: "Subscription", price_etb: 3500, usd_label: "$28", feature_1: "High-detail AI video generation", feature_2: "Priority rendering queue", status: "Available" },
+      { name: "CapCut Pro", category: "Design & Video", duration: "1 Month", price_etb: 2200, usd_label: "$17", feature_1: "4K 60fps export & transitions", feature_2: "Auto captions & Chroma key", status: "Available" },
+      { name: "Brain.fm", category: "Study & Productivity", duration: "12 Months", price_etb: 2400, usd_label: "$19", feature_1: "Science-backed focus music", feature_2: "Study, deep work & sleep modes", status: "Available" },
+      { name: "Canva Pro", category: "Design & Video", duration: "3 Months", price_etb: 2500, usd_label: "$20", feature_1: "Background remover & magic resize", feature_2: "Premium brand kits & templates", status: "Available" },
+      { name: "Adobe", category: "Design & Video", duration: "Creative Plan", price_etb: 3200, usd_label: "$25", feature_1: "Photoshop, Premiere & creative apps", feature_2: "Cloud assets & pro tools", status: "Available" },
+      { name: "Akool", category: "Design & Video", duration: "Subscription", price_etb: 2900, usd_label: "$23", feature_1: "AI video & face/avatar creation", feature_2: "Fast export & media tools", status: "Available" },
+      { name: "Coursera Plus", category: "Study & Productivity", duration: "12 Months", price_etb: 2700, usd_label: "$21", feature_1: "Unlimited certificates", feature_2: "Google, IBM, Stanford courses", status: "Available" },
+      { name: "Cursor", category: "Dev & Cloud", duration: "1 Month", price_etb: 2600, usd_label: "$20", feature_1: "AI-native code editor & composer", feature_2: "Fast codebase chat & edits", status: "Available" },
+      { name: "Decor Discord", category: "Streaming & Social", duration: "Profile Decor", price_etb: 2100, usd_label: "$16", feature_1: "Animated Discord avatar decorations", feature_2: "Profile customization styling", status: "Available" },
+      { name: "DeepSeek", category: "AI & Models", duration: "Pro Access", price_etb: 2200, usd_label: "$17", feature_1: "Strong coding & math reasoning", feature_2: "Fast technical problem solving", status: "Available" },
+      { name: "Discord", category: "Streaming & Social", duration: "Nitro Plan", price_etb: 2300, usd_label: "$18", feature_1: "HD streaming & custom emojis", feature_2: "Larger uploads & server boosts", status: "Available" },
+      { name: "Duolingo", category: "Study & Productivity", duration: "Super / Max", price_etb: 2200, usd_label: "$17", feature_1: "Ad-free language lessons", feature_2: "Unlimited hearts & practice hub", status: "Available" },
+      { name: "ElevenLabs", category: "AI & Models", duration: "12 Months", price_etb: 2900, usd_label: "$23", feature_1: "Ultra-realistic AI voice cloning", feature_2: "Commercial license included", status: "Available" },
+      { name: "Express", category: "VPN & Accounts", duration: "Subscription", price_etb: 2400, usd_label: "$19", feature_1: "High-speed encrypted connection", feature_2: "Multi-region server access", status: "Available" },
+      { name: "Facebook", category: "Streaming & Social", duration: "Account / Tools", price_etb: 2100, usd_label: "$16", feature_1: "Page & ad workflow support", feature_2: "Ready-to-use setup options", status: "Available" },
+      { name: "Figma", category: "Design & Video", duration: "12 Months", price_etb: 2800, usd_label: "$22", feature_1: "UI/UX design & prototyping", feature_2: "Shared component libraries", status: "Available" },
+      { name: "FPT Play", category: "Streaming & Social", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "On-demand shows & live streams", feature_2: "Smooth multi-device playback", status: "Available" },
+      { name: "Freepik", category: "Design & Video", duration: "Premium Plan", price_etb: 2400, usd_label: "$19", feature_1: "Vectors, PSDs & stock photos", feature_2: "AI image & design assets", status: "Available" },
+      { name: "Galaxy Play", category: "Streaming & Social", duration: "Subscription", price_etb: 2100, usd_label: "$16", feature_1: "Movies & series streaming", feature_2: "High-definition viewing", status: "Available" },
+      { name: "Gamma", category: "Study & Productivity", duration: "12 Months", price_etb: 2500, usd_label: "$20", feature_1: "AI presentations, docs & decks", feature_2: "Clean modern templates & export", status: "Available" },
+      { name: "AutoDesk", category: "Dev & Cloud", duration: "12 Months", price_etb: 3400, usd_label: "$27", feature_1: "CAD, 3D & engineering tools", feature_2: "Full desktop & cloud access", status: "Available" },
+      { name: "GenSpark", category: "AI & Models", duration: "Subscription", price_etb: 2500, usd_label: "$20", feature_1: "AI research & workspace agents", feature_2: "Fast synthesis & summaries", status: "Available" },
+      { name: "GitHub", category: "Dev & Cloud", duration: "Pro Plan", price_etb: 2300, usd_label: "$18", feature_1: "Private repos & Copilot tools", feature_2: "Developer workflow enhancements", status: "Available" },
+      { name: "Gmail", category: "VPN & Accounts", duration: "Account / Suite", price_etb: 2100, usd_label: "$16", feature_1: "Verified email & cloud setup", feature_2: "Reliable daily inbox access", status: "Available" },
+      { name: "Google", category: "Study & Productivity", duration: "Storage / Plan", price_etb: 2300, usd_label: "$18", feature_1: "Expanded cloud drive storage", feature_2: "Seamless Google ecosystem sync", status: "Available" },
+      { name: "GPM Login", category: "VPN & Accounts", duration: "Antidetect Plan", price_etb: 3100, usd_label: "$24", feature_1: "Isolated browser profiles", feature_2: "Multi-account fingerprint control", status: "Available" },
+      { name: "Grammarly", category: "Study & Productivity", duration: "12 Months", price_etb: 2400, usd_label: "$19", feature_1: "Tone, clarity & grammar rewrite", feature_2: "Academic & professional writing", status: "Available" },
+      { name: "Amazon Prime", category: "Streaming & Social", duration: "Subscription", price_etb: 2400, usd_label: "$19", feature_1: "Prime Video & entertainment", feature_2: "Member benefits & streaming", status: "Available" },
+      { name: "HeyGen", category: "Design & Video", duration: "Subscription", price_etb: 3100, usd_label: "$24", feature_1: "AI avatar presenters & dubbing", feature_2: "Script-to-video creation", status: "Available" },
+      { name: "HMA Vpn", category: "VPN & Accounts", duration: "Subscription", price_etb: 2200, usd_label: "$17", feature_1: "Global IP switching & privacy", feature_2: "Encrypted browsing protection", status: "Available" },
+      { name: "Hotspot Shield", category: "VPN & Accounts", duration: "Subscription", price_etb: 2200, usd_label: "$17", feature_1: "Fast Hydra VPN protocol", feature_2: "Public Wi-Fi & privacy shield", status: "Available" },
+      { name: "iCloud", category: "Study & Productivity", duration: "Storage Plan", price_etb: 2300, usd_label: "$18", feature_1: "iPhone, iPad & Mac backup", feature_2: "Photos & files sync", status: "Available" },
+      { name: "iLovePDF", category: "Study & Productivity", duration: "12 Months", price_etb: 2100, usd_label: "$16", feature_1: "Merge, split, convert & edit PDFs", feature_2: "OCR & batch document tools", status: "Available" },
+      { name: "iQIYI", category: "Streaming & Social", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "Asian dramas & VIP library", feature_2: "HD streaming & subtitles", status: "Available" },
+      { name: "JetBrains", category: "Dev & Cloud", duration: "All Products", price_etb: 3300, usd_label: "$26", feature_1: "PyCharm, IntelliJ, WebStorm & more", feature_2: "Professional IDE suite", status: "Available" },
+      { name: "Kahoot", category: "Study & Productivity", duration: "Plan", price_etb: 2200, usd_label: "$17", feature_1: "Interactive quizzes & games", feature_2: "Classroom & team hosting", status: "Available" },
+      { name: "Kaspersky", category: "VPN & Accounts", duration: "12 Months", price_etb: 2300, usd_label: "$18", feature_1: "Real-time malware & threat shield", feature_2: "Safe browsing & device protection", status: "Available" },
+      { name: "Youku", category: "Streaming & Social", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "Series, movies & variety shows", feature_2: "Ad-free & HD playback", status: "Available" },
+      { name: "Kiro", category: "Dev & Cloud", duration: "Subscription", price_etb: 2700, usd_label: "$21", feature_1: "Spec-driven AI coding assistant", feature_2: "Project planning & code generation", status: "Available" },
+      { name: "Kling", category: "Design & Video", duration: "Subscription", price_etb: 3000, usd_label: "$24", feature_1: "Cinematic AI video generation", feature_2: "Motion control & visual effects", status: "Available" },
+      { name: "LinkedIn", category: "Study & Productivity", duration: "Premium / Sales", price_etb: 2900, usd_label: "$23", feature_1: "Career insights & profile boost", feature_2: "Networking & hiring tools", status: "Available" },
+      { name: "Locket", category: "Streaming & Social", duration: "Gold / Setup", price_etb: 2100, usd_label: "$16", feature_1: "Live photo widget for friends", feature_2: "Fast mobile setup & support", status: "Available" },
+      { name: "Lovable", category: "Dev & Cloud", duration: "1 Month", price_etb: 2700, usd_label: "$21", feature_1: "AI full-stack web app builder", feature_2: "Instant UI & frontend generation", status: "Available" },
+      { name: "MB Bank", category: "VPN & Accounts", duration: "Service / Setup", price_etb: 2500, usd_label: "$20", feature_1: "Account & payment assistance", feature_2: "Dedicated guidance via admin", status: "Available" },
+      { name: "Meitu", category: "Design & Video", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "Portrait retouching & filters", feature_2: "Photo & video beauty tools", status: "Available" },
+      { name: "Microsoft", category: "Study & Productivity", duration: "365 / Office", price_etb: 2500, usd_label: "$20", feature_1: "Word, Excel, PowerPoint & OneDrive", feature_2: "Desktop & cloud productivity", status: "Available" },
+      { name: "MiniMax", category: "AI & Models", duration: "Subscription", price_etb: 2600, usd_label: "$20", feature_1: "Text, voice & multimodal AI", feature_2: "Creative & assistant tools", status: "Available" },
+      { name: "n8n", category: "Dev & Cloud", duration: "Automation Plan", price_etb: 2800, usd_label: "$22", feature_1: "Workflow automation & webhooks", feature_2: "API & bot integrations", status: "Available" },
+      { name: "Zoom", category: "Study & Productivity", duration: "Pro Plan", price_etb: 2400, usd_label: "$19", feature_1: "Extended meetings & cloud recording", feature_2: "Screen sharing & team calls", status: "Available" },
+      { name: "Nord VPN", category: "VPN & Accounts", duration: "Subscription", price_etb: 2400, usd_label: "$19", feature_1: "Fast global VPN servers", feature_2: "Threat protection & privacy", status: "Available" },
+      { name: "Notion Plus", category: "Study & Productivity", duration: "12 Months", price_etb: 2200, usd_label: "$17", feature_1: "Unlimited blocks & file uploads", feature_2: "Team collaboration & history", status: "Available" },
+      { name: "Outlook", category: "Study & Productivity", duration: "Email / Plan", price_etb: 2100, usd_label: "$16", feature_1: "Organized mail & calendar", feature_2: "Professional communication setup", status: "Available" },
+      { name: "Perplexity", category: "AI & Models", duration: "12 Months", price_etb: 2500, usd_label: "$20", feature_1: "Cited real-time AI answers", feature_2: "Deep research & model switching", status: "Available" },
+      { name: "Pollo AI", category: "Design & Video", duration: "Subscription", price_etb: 2800, usd_label: "$22", feature_1: "AI video generator & effects", feature_2: "Text-to-video & image-to-video", status: "Available" },
+      { name: "Proton", category: "VPN & Accounts", duration: "VPN / Mail Plan", price_etb: 2400, usd_label: "$19", feature_1: "End-to-end encrypted privacy", feature_2: "Secure mail & VPN access", status: "Available" },
+      { name: "Quizlet", category: "Study & Productivity", duration: "Plus / 12M", price_etb: 2200, usd_label: "$17", feature_1: "Smart flashcards & study sets", feature_2: "Practice tests & offline study", status: "Available" },
+      { name: "Qwen", category: "AI & Models", duration: "Pro Access", price_etb: 2300, usd_label: "$18", feature_1: "Coding, reasoning & chat AI", feature_2: "Fast multilingual responses", status: "Available" },
+      { name: "Railway", category: "Dev & Cloud", duration: "Developer Plan", price_etb: 2700, usd_label: "$21", feature_1: "Instant app & database hosting", feature_2: "Automated Git deployments", status: "Available" },
+      { name: "Roblox", category: "Streaming & Social", duration: "Robux / Setup", price_etb: 2200, usd_label: "$17", feature_1: "In-game currency & items", feature_2: "Fast delivery via admin", status: "Available" },
+      { name: "Scribd", category: "Study & Productivity", duration: "12 Months", price_etb: 2300, usd_label: "$18", feature_1: "Ebooks, audiobooks & documents", feature_2: "Unlimited reading & research", status: "Available" },
+      { name: "Spotify", category: "Streaming & Social", duration: "Individual Plan", price_etb: 2100, usd_label: "$16", feature_1: "Ad-free music & podcasts", feature_2: "Offline downloads & high audio", status: "Available" },
+      { name: "Suno", category: "AI & Models", duration: "Pro Plan", price_etb: 2600, usd_label: "$20", feature_1: "Full AI song & vocal creation", feature_2: "Commercial rights & custom lyrics", status: "Available" },
+      { name: "Surfshark", category: "VPN & Accounts", duration: "Subscription", price_etb: 2300, usd_label: "$18", feature_1: "Unlimited connected devices", feature_2: "CleanWeb ad & tracker blocker", status: "Available" },
+      { name: "Teleg", category: "Streaming & Social", duration: "Telegram Plan", price_etb: 2100, usd_label: "$16", feature_1: "Fast downloads & voice-to-text", feature_2: "Premium badges & extra limits", status: "Available" },
+      { name: "TikTok", category: "Streaming & Social", duration: "Creator / Tools", price_etb: 2100, usd_label: "$16", feature_1: "Short-form content & growth tools", feature_2: "Account setup & guidance", status: "Available" },
+      { name: "TV360", category: "Streaming & Social", duration: "Subscription", price_etb: 2100, usd_label: "$16", feature_1: "Live TV channels & sports", feature_2: "Movies & mobile streaming", status: "Available" },
+      { name: "Udemy", category: "Study & Productivity", duration: "Course / Plan", price_etb: 2300, usd_label: "$18", feature_1: "Practical tech & business courses", feature_2: "On-demand video lessons", status: "Available" },
+      { name: "Apple", category: "VPN & Accounts", duration: "Services Plan", price_etb: 2400, usd_label: "$19", feature_1: "Apple ecosystem & media perks", feature_2: "Smooth account setup support", status: "Available" },
+      { name: "VieON", category: "Streaming & Social", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "Exclusive shows & cinema titles", feature_2: "High-definition streaming", status: "Available" },
+      { name: "Wink", category: "Design & Video", duration: "VIP Plan", price_etb: 2200, usd_label: "$17", feature_1: "AI video enhancement & quality", feature_2: "Portrait & clip editing tools", status: "Available" },
+      { name: "Wispr Flow", category: "Study & Productivity", duration: "Subscription", price_etb: 2500, usd_label: "$20", feature_1: "Fast voice dictation across apps", feature_2: "Smart auto-formatting text", status: "Available" },
+      { name: "X", category: "Streaming & Social", duration: "Premium Plan", price_etb: 2300, usd_label: "$18", feature_1: "Verified badge & reply boost", feature_2: "Longer posts & media uploads", status: "Available" },
+      { name: "Xingtu", category: "Design & Video", duration: "VIP Plan", price_etb: 2100, usd_label: "$16", feature_1: "Creative photo editing & retouch", feature_2: "Filters & visual effects", status: "Available" },
+      { name: "YouTube", category: "Streaming & Social", duration: "Premium Plan", price_etb: 2200, usd_label: "$17", feature_1: "Ad-free videos & background play", feature_2: "YouTube Music & offline saves", status: "Available" },
+      { name: "Netflix Premium", category: "Streaming & Social", duration: "1 Month", price_etb: 2300, usd_label: "$18", feature_1: "Ultra HD 4K streaming", feature_2: "Up to 5 profiles supported", status: "Available" },
+      { name: "Muse", category: "Study & Productivity", duration: "Subscription", price_etb: 2400, usd_label: "$19", feature_1: "Notes, ideas & workspace tools", feature_2: "Clean distraction-free flow", status: "Available" },
+      { name: "Supabase Pro", category: "Dev & Cloud", duration: "12 Months", price_etb: 7545, usd_label: "$45", feature_1: "Production Postgres database", feature_2: "Daily backups & 8GB egress", status: "Available" },
+      { name: "Replit Core", category: "Dev & Cloud", duration: "12 Months", price_etb: 6500, usd_label: "$50", feature_1: "AI code agent & completions", feature_2: "High-speed cloud workspaces", status: "Available" }
+    ];
+
+    const STYLE_MAP = [
+      { icon: "fa-sparkles", bg: "bg-purple-50 dark:bg-purple-950/60 border-purple-100 dark:border-purple-800/60 text-purple-600 dark:text-purple-400", badge: "bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300" },
+      { icon: "fa-robot", bg: "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-100 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400", badge: "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300" },
+      { icon: "fa-graduation-cap", bg: "bg-blue-50 dark:bg-blue-950/60 border-blue-100 dark:border-blue-800/60 text-blue-600 dark:text-blue-400", badge: "bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300" },
+      { icon: "fa-bolt", bg: "bg-amber-50 dark:bg-amber-950/60 border-amber-100 dark:border-amber-800/60 text-amber-600 dark:text-amber-400", badge: "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300" },
+      { icon: "fa-wand-magic-sparkles", bg: "bg-violet-50 dark:bg-violet-950/60 border-violet-100 dark:border-violet-800/60 text-violet-600 dark:text-violet-400", badge: "bg-violet-100 dark:bg-violet-950/80 text-violet-800 dark:text-violet-300" },
+      { icon: "fa-video", bg: "bg-cyan-50 dark:bg-cyan-950/60 border-cyan-100 dark:border-cyan-800/60 text-cyan-600 dark:text-cyan-400", badge: "bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300" },
+      { icon: "fa-palette", bg: "bg-teal-50 dark:bg-teal-950/60 border-teal-100 dark:border-teal-800/60 text-teal-600 dark:text-teal-400", badge: "bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300" },
+      { icon: "fa-film", bg: "bg-red-50 dark:bg-red-950/60 border-red-100 dark:border-red-800/60 text-red-600 dark:text-red-400", badge: "bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300" },
+      { icon: "fa-code", bg: "bg-orange-50 dark:bg-orange-950/60 border-orange-100 dark:border-orange-800/60 text-orange-600 dark:text-orange-400", badge: "bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300" },
+      { icon: "fa-shield-halved", bg: "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-100 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400", badge: "bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300" }
+    ];
+
+    let allProducts = [...DEFAULT_PRODUCTS];
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    function syncThemeIcon() {
+      const icon = document.getElementById("theme-icon");
+      const isDark = document.documentElement.classList.contains("dark");
+      icon.className = isDark ? "fa-solid fa-sun text-base" : "fa-solid fa-moon text-base";
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("access_pro_theme", isDark ? "dark" : "light");
+      syncThemeIcon();
+    });
+
+    function enforcePriceAbove2000(rawPrice) {
+      const numeric = parseFloat(String(rawPrice || "").replace(/[^0-9.]/g, ""));
+      if (Number.isNaN(numeric)) return MIN_PRICE_ETB;
+      return numeric > 2000 ? Math.round(numeric) : MIN_PRICE_ETB;
+    }
+
+    function formatETB(amount) {
+      return `${Number(amount).toLocaleString("en-US")} ETB`;
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseSheetCsv(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, "_"));
+      const items = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const row = parseCsvLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = row[idx] || "";
+        });
+        if (!obj.name) continue;
+        items.push({
+          name: obj.name,
+          category: obj.category || "AI & Models",
+          duration: obj.duration || "Plan",
+          price_etb: enforcePriceAbove2000(obj.price_etb || obj.price),
+          usd_label: obj.usd_label || "",
+          feature_1: obj.feature_1 || "Genuine activation & setup",
+          feature_2: obj.feature_2 || "Direct support via @DSD369",
+          status: obj.status || "Available"
+        });
+      }
+      return items;
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" data-category="${cat}"
+            class="category-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+              active
+                ? "bg-indigo-600 text-white shadow-xs"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderCategoryTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-state");
+      const countEl = document.getElementById("product-count");
+
+      const filtered = allProducts.filter(item => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.duration.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${allProducts.length} items`;
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((item, index) => {
+        const style = STYLE_MAP[index % STYLE_MAP.length];
+        const finalPrice = enforcePriceAbove2000(item.price_etb);
+        const isOutOfStock = String(item.status || "").toLowerCase().includes("out");
+        const orderText = encodeURIComponent(`Hello, I want to buy ${item.name} (${item.duration}) - ${formatETB(finalPrice)}`);
+        const usdPart = item.usd_label ? `<span class="text-xs font-medium text-slate-500 dark:text-slate-400"> / ${item.usd_label}</span>` : "";
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="h-12 w-12 rounded-xl border flex items-center justify-center text-2xl ${style.bg}">
+                  <i class="fa-solid ${style.icon}"></i>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+                  isOutOfStock
+                    ? "bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300"
+                    : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
+                }">
+                  ${isOutOfStock ? "Out of Stock" : "Available"}
+                </span>
+              </div>
+
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${item.name}</h2>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 mb-4">
+                <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md ${style.badge}">${item.duration}</span>
+                <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.category}</span>
+              </div>
+
+              <div class="mb-4">
+                <span class="text-2xl font-black text-slate-950 dark:text-white">${formatETB(finalPrice)}</span>
+                ${usdPart}
+              </div>
+
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ${item.feature_1}</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ${item.feature_2}</li>
+              </ul>
+            </div>
+
+            <div class="p-6 pt-0">
+              <a href="https://t.me/DSD369?text=${orderText}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
+                <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadGoogleSheetIfConfigured() {
+      const statusEl = document.getElementById("sheet-status");
+      if (!GOOGLE_SHEET_CSV_URL) {
+        statusEl.textContent = "Catalog mode: Built-in list active (all prices set above 2,000 ETB). Link a published Google Sheet CSV URL in the script to update prices without code edits.";
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to fetch sheet");
+        const csvText = await res.text();
+        const sheetItems = parseSheetCsv(csvText);
+        if (sheetItems.length > 0) {
+          allProducts = sheetItems;
+          statusEl.textContent = `Synced live from Google Sheets (${sheetItems.length} products).`;
+          renderProducts();
+        }
+      } catch (err) {
+        statusEl.textContent = "Using built-in catalog fallback (could not reach Google Sheet).";
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    syncThemeIcon();
+    renderCategoryTabs();
+    renderProducts();
+    loadGoogleSheetIfConfigured();
+  </script>
 </body>
 </html>
+
