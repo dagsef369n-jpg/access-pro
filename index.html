@@ -1,193 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta name="google-site-verification" content="9OGaJWxYarfn-Cfw9MD7iaovGpbq2Sfw6p6u3vz_pb0" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Access Pro ET | Premium Software Subscriptions</title>
+  <title>Access Pro 🇪🇹 — Digital Subscriptions & AI Tools</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            brand: {
-              purple: '#5d3bee',
-              blue: '#3b82f6',
-              dark: '#0f172a'
-            }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
-    }
-  </script>
-  <script>
-    (function () {
-      const saved = localStorage.getItem("access_pro_theme");
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (saved === "dark" || (!saved && prefersDark)) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    })();
+    };
   </script>
 </head>
-<body class="bg-gradient-to-b from-slate-50 via-indigo-50/25 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 min-h-screen text-slate-800 dark:text-slate-100 font-sans antialiased flex flex-col transition-colors duration-200">
-
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img src="1000191293.jpg" alt="Access Pro ET Logo" class="h-12 w-auto object-contain rounded-md shrink-0" />
-        <div class="truncate">
-          <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white block leading-tight truncate">
-            Access Pro <span class="text-xs ml-0.5">🇪🇹</span>
-          </span>
-          <span class="text-xs text-indigo-600 dark:text-indigo-400 font-medium tracking-wide block truncate">
-            Smarter Access. Better Deals.
-          </span>
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/90">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-bolt text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Access Pro 🇪🇹</h1>
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">@DSD369</span>
+          </div>
+          <p id="sheet-status" class="text-xs text-slate-500 dark:text-slate-400">
+            Catalog mode: Built-in list active (all prices set above 2,000 ETB). Syncing with Google Sheets...
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="mailto:accessproet@gmail.com" aria-label="Email Access Pro ET"
-           class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-          <i class="fa-solid fa-envelope text-indigo-600 dark:text-indigo-400"></i>
-          <span>accessproet@gmail.com</span>
-        </a>
-
-        <button id="theme-toggle" type="button" aria-label="Toggle night and day mode"
-          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition active:scale-95">
-          <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
-        </button>
-
+      <div class="flex items-center gap-3">
         <a href="https://t.me/AccessProET" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-all shadow hover:shadow-indigo-500/25 active:scale-95">
-          <i class="fa-brands fa-telegram text-base"></i>
-          <span>Contact Admin</span>
+           class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-sky-600 transition">
+          <i class="fa-brands fa-telegram text-sm"></i>
+          <span>@AccessProET</span>
         </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition">
+          <i id="theme-icon" class="fa-solid fa-sun"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 text-center">
-    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 mb-4 border border-indigo-200 dark:border-indigo-800/70">
-      <i class="fa-solid fa-bolt-lightning text-amber-500"></i> Limited Offer · All Plans 2,000+ ETB
-    </span>
-
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight">
-      የላቀ ሶፍትዌር በተመጣጣኝ ዋጋ
-    </h1>
-
-    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mt-3">
-      Premium Software at Affordable Prices. Browse AI tools, creative suites, developer platforms, streaming, and VPNs with instant setup via <span class="font-semibold text-indigo-600 dark:text-indigo-400">@AccessProET</span> or <a href="mailto:accessproet@gmail.com" class="font-semibold text-indigo-600 dark:text-indigo-400 underline underline-offset-2">accessproet@gmail.com</a>.
-    </p>
-
-    <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
-      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
-        <i class="fa-solid fa-shield-check text-indigo-600 dark:text-indigo-400"></i> 100% Genuine
-      </div>
-      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
-        <i class="fa-solid fa-truck-fast text-indigo-600 dark:text-indigo-400"></i> Instant Delivery
-      </div>
-      <div class="flex items-center justify-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800">
-        <i class="fa-solid fa-headset text-indigo-600 dark:text-indigo-400"></i> 24/7 Support
-      </div>
-    </div>
-  </section>
-
-  <!-- Filter & Search Bar -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 w-full">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between transition-colors duration-200">
-      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
-
-      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-        <div class="relative min-w-0 sm:w-72">
-          <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="search-input" type="text" placeholder="Search tools (ChatGPT, Canva, VPN...)"
-                 class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15" />
+  <!-- Search & Category Filter Bar -->
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="mb-8 space-y-4">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Digital Subscriptions &amp; Pro Tools</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Fast activation in Ethiopia • Transparent ETB pricing • Direct Telegram support</p>
         </div>
-        <span id="product-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap text-center sm:text-right"></span>
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+          <input id="search-input" type="text" placeholder="Search tools, plans, features..."
+                 class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-4 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500" />
+        </div>
       </div>
-    </div>
-    <p id="sheet-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 px-1"></p>
-  </section>
 
-  <!-- Pricing Grid -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow w-full">
-    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-    <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-      <i class="fa-solid fa-box-open text-3xl text-slate-400 mb-3"></i>
-      <p class="text-slate-700 dark:text-slate-200 font-semibold">No matching software found</p>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try another keyword or switch categories.</p>
+      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="product-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900/60">
+      <i class="fa-solid fa-box-open mb-3 text-3xl text-slate-400"></i>
+      <h3 class="text-base font-semibold text-slate-900 dark:text-white">No matching plans found</h3>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try another search keyword or switch back to All.</p>
     </div>
   </main>
 
-  <!-- Telegram & Email Banner CTA -->
-  <section class="max-w-4xl mx-auto px-4 py-8 w-full">
-    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-700 dark:to-blue-800 rounded-3xl p-8 text-center text-white shadow-xl flex flex-col items-center">
-      <h3 class="text-2xl sm:text-3xl font-bold mb-2">Ready to place an order?</h3>
-      <p class="text-indigo-100 text-sm sm:text-base max-w-lg mb-6">
-        Contact us directly via Telegram at @AccessProET or email our official address for instant setup and payment verification.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-        <a href="https://t.me/AccessProET" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-indigo-700 font-bold px-7 py-3.5 rounded-full hover:bg-slate-100 transition shadow-lg active:scale-95 text-sm sm:text-base">
-          <i class="fa-brands fa-telegram text-xl text-blue-500"></i>
-          <span>Message @AccessProET</span>
-        </a>
-        <a href="mailto:accessproet@gmail.com?subject=Access%20Pro%20ET%20Order%20Inquiry"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-indigo-950/40 hover:bg-indigo-950/60 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-full transition active:scale-95 text-sm sm:text-base">
-          <i class="fa-solid fa-envelope text-base"></i>
-          <span>accessproet@gmail.com</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-auto transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p>© 2026 Access Pro ET 🇪🇹. All rights reserved.</p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="mailto:accessproet@gmail.com" class="inline-flex items-center gap-1.5 font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
-          <i class="fa-solid fa-envelope"></i>
-          <span>accessproet@gmail.com</span>
-        </a>
-        <a href="https://t.me/AccessProET" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">
-          <i class="fa-brands fa-telegram"></i>
-          <span>@AccessProET</span>
-        </a>
-      </div>
+  <footer class="mt-16 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+    <div class="mx-auto max-w-7xl px-4">
+      Access Pro 🇪🇹 • Contact <span class="font-semibold text-slate-700 dark:text-slate-200">@DSD369</span> or
+      <a href="https://t.me/AccessProET" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">t.me/AccessProET</a>
     </div>
   </footer>
 
   <script>
-    // =========================================================================
-    // NO-CODE GOOGLE SHEETS CONNECTION
-    // 1. Create a Google Sheet with columns:
-    //    name | category | duration | price_etb | usd_label | feature_1 | feature_2 | status
-    // 2. File -> Share -> Publish to web -> Select CSV -> Copy link
-    // 3. Paste the CSV URL below (leave empty "" to use the built-in catalog)
-    // =========================================================================
-    const GOOGLE_SHEET_CSV_URL = "";
-    const MIN_PRICE_ETB = 2001; // Ensures all displayed prices stay strictly above 2,000 ETB
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1yebpmLVieRy_KMjEIgkfWSegjWu0r44a/export?format=csv";
+    const MIN_PRICE_ETB = 2000;
 
-    const CATEGORIES = [
-      "All",
-      "AI & Models",
-      "Design & Video",
-      "Dev & Cloud",
-      "Study & Productivity",
-      "Streaming & Social",
-      "VPN & Accounts"
-    ];
-
-    const DEFAULT_PRODUCTS = [
+    const DEFAULT_CATALOG = [
       { name: "Gemini Pro", category: "AI & Models", duration: "18 Months", price_etb: 2800, usd_label: "$22", feature_1: "Advanced multimodal reasoning", feature_2: "Long context window support", status: "Available" },
       { name: "ChatGPT Plus", category: "AI & Models", duration: "1 Month", price_etb: 2400, usd_label: "$19", feature_1: "Priority GPT access & reasoning", feature_2: "Image generation & web search", status: "Available" },
       { name: "Claude Pro", category: "AI & Models", duration: "1 Month", price_etb: 2600, usd_label: "$20", feature_1: "High-context writing & coding", feature_2: "Artifacts & project workspaces", status: "Available" },
@@ -274,114 +180,141 @@
     ];
 
     const STYLE_MAP = [
-      { icon: "fa-sparkles", bg: "bg-purple-50 dark:bg-purple-950/60 border-purple-100 dark:border-purple-800/60 text-purple-600 dark:text-purple-400", badge: "bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300" },
-      { icon: "fa-robot", bg: "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-100 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400", badge: "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300" },
-      { icon: "fa-graduation-cap", bg: "bg-blue-50 dark:bg-blue-950/60 border-blue-100 dark:border-blue-800/60 text-blue-600 dark:text-blue-400", badge: "bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300" },
-      { icon: "fa-bolt", bg: "bg-amber-50 dark:bg-amber-950/60 border-amber-100 dark:border-amber-800/60 text-amber-600 dark:text-amber-400", badge: "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300" },
-      { icon: "fa-wand-magic-sparkles", bg: "bg-violet-50 dark:bg-violet-950/60 border-violet-100 dark:border-violet-800/60 text-violet-600 dark:text-violet-400", badge: "bg-violet-100 dark:bg-violet-950/80 text-violet-800 dark:text-violet-300" },
-      { icon: "fa-video", bg: "bg-cyan-50 dark:bg-cyan-950/60 border-cyan-100 dark:border-cyan-800/60 text-cyan-600 dark:text-cyan-400", badge: "bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300" },
-      { icon: "fa-palette", bg: "bg-teal-50 dark:bg-teal-950/60 border-teal-100 dark:border-teal-800/60 text-teal-600 dark:text-teal-400", badge: "bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300" },
-      { icon: "fa-film", bg: "bg-red-50 dark:bg-red-950/60 border-red-100 dark:border-red-800/60 text-red-600 dark:text-red-400", badge: "bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300" },
-      { icon: "fa-code", bg: "bg-orange-50 dark:bg-orange-950/60 border-orange-100 dark:border-orange-800/60 text-orange-600 dark:text-orange-400", badge: "bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300" },
-      { icon: "fa-shield-halved", bg: "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-100 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400", badge: "bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300" }
+      { bg: "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200/70 dark:border-indigo-800/60", icon: "fa-microchip text-indigo-600 dark:text-indigo-400", badge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/70 dark:text-indigo-200" },
+      { bg: "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/70 dark:border-emerald-800/60", icon: "fa-wand-magic-sparkles text-emerald-600 dark:text-emerald-400", badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-200" },
+      { bg: "bg-amber-50 dark:bg-amber-950/60 border-amber-200/70 dark:border-amber-800/60", icon: "fa-layer-group text-amber-600 dark:text-amber-400", badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-200" },
+      { bg: "bg-sky-50 dark:bg-sky-950/60 border-sky-200/70 dark:border-sky-800/60", icon: "fa-rocket text-sky-600 dark:text-sky-400", badge: "bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-200" }
     ];
 
-    let allProducts = [...DEFAULT_PRODUCTS];
-    let activeCategory = "All";
+    let allProducts = [...DEFAULT_CATALOG];
+    let selectedCategory = "All";
     let searchQuery = "";
 
-    function syncThemeIcon() {
-      const icon = document.getElementById("theme-icon");
-      const isDark = document.documentElement.classList.contains("dark");
-      icon.className = isDark ? "fa-solid fa-sun text-base" : "fa-solid fa-moon text-base";
-    }
-
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("access_pro_theme", isDark ? "dark" : "light");
-      syncThemeIcon();
-    });
-
     function enforcePriceAbove2000(rawPrice) {
-      const numeric = parseFloat(String(rawPrice || "").replace(/[^0-9.]/g, ""));
-      if (Number.isNaN(numeric)) return MIN_PRICE_ETB;
-      return numeric > 2000 ? Math.round(numeric) : MIN_PRICE_ETB;
+      const cleaned = Number(String(rawPrice ?? "").replace(/[^0-9.]/g, ""));
+      if (!Number.isFinite(cleaned) || cleaned < MIN_PRICE_ETB) {
+        return MIN_PRICE_ETB;
+      }
+      return Math.round(cleaned);
     }
 
     function formatETB(amount) {
       return `${Number(amount).toLocaleString("en-US")} ETB`;
     }
 
-    function parseCsvLine(line) {
-      const result = [];
-      let current = "";
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
       let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const next = csvText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
             i++;
           } else {
             inQuotes = !inQuotes;
           }
-        } else if (ch === "," && !inQuotes) {
-          result.push(current.trim());
-          current = "";
+        } else if (char === "," && !inQuotes) {
+          row.push(field.trim());
+          field = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") {
+            i++;
+          }
+          row.push(field.trim());
+          if (row.some((cell) => cell.length > 0)) {
+            rows.push(row);
+          }
+          row = [];
+          field = "";
         } else {
-          current += ch;
+          field += char;
         }
       }
-      result.push(current.trim());
-      return result;
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell.length > 0)) {
+          rows.push(row);
+        }
+      }
+      return rows;
     }
 
     function parseSheetCsv(csvText) {
-      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
-      if (lines.length < 2) return [];
-      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, "_"));
-      const items = [];
+      const rows = parseCsvRows(csvText);
+      if (rows.length < 2) return [];
 
-      for (let i = 1; i < lines.length; i++) {
-        const row = parseCsvLine(lines[i]);
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = row[idx] || "";
-        });
-        if (!obj.name) continue;
+      const headers = rows[0].map((h) => h.toLowerCase().trim());
+      const idx = (name, fallback) => {
+        const found = headers.indexOf(name);
+        return found !== -1 ? found : fallback;
+      };
+
+      const iName = idx("name", 0);
+      const iCategory = idx("category", 1);
+      const iDuration = idx("duration", 2);
+      const iPrice = idx("price_etb", 3);
+      const iUsd = idx("usd_label", 4);
+      const iFeat1 = idx("feature_1", 5);
+      const iFeat2 = idx("feature_2", 6);
+      const iStatus = idx("status", 7);
+
+      const items = [];
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const name = (cols[iName] || "").trim();
+        if (!name) continue;
+
         items.push({
-          name: obj.name,
-          category: obj.category || "AI & Models",
-          duration: obj.duration || "Plan",
-          price_etb: enforcePriceAbove2000(obj.price_etb || obj.price),
-          usd_label: obj.usd_label || "",
-          feature_1: obj.feature_1 || "Genuine activation & setup",
-          feature_2: obj.feature_2 || "Direct support via @AccessProET",
-          status: obj.status || "Available"
+          name,
+          category: (cols[iCategory] || "General").trim(),
+          duration: (cols[iDuration] || "Subscription").trim(),
+          price_etb: enforcePriceAbove2000(cols[iPrice]),
+          usd_label: (cols[iUsd] || "").trim(),
+          feature_1: (cols[iFeat1] || "Instant digital access").trim(),
+          feature_2: (cols[iFeat2] || "Fast support via @DSD369").trim(),
+          status: (cols[iStatus] || "Available").trim()
         });
       }
       return items;
     }
 
     function renderCategoryTabs() {
-      const container = document.getElementById("category-tabs");
-      container.innerHTML = CATEGORIES.map(cat => {
-        const active = cat === activeCategory;
+      const tabsEl = document.getElementById("category-tabs");
+      const categories = ["All", ...new Set(allProducts.map((item) => item.category).filter(Boolean))];
+
+      tabsEl.innerHTML = categories.map((cat) => {
+        const isActive = selectedCategory === cat;
         return `
-          <button type="button" data-category="${cat}"
-            class="category-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
-              active
-                ? "bg-indigo-600 text-white shadow-xs"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-            }">
-            ${cat}
+          <button type="button" data-category="${escapeHtml(cat)}"
+                  class="category-btn rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                    isActive
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  }">
+            ${escapeHtml(cat)}
           </button>
         `;
       }).join("");
 
-      container.querySelectorAll(".category-btn").forEach(btn => {
+      tabsEl.querySelectorAll(".category-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeCategory = btn.getAttribute("data-category");
+          selectedCategory = btn.getAttribute("data-category") || "All";
           renderCategoryTabs();
           renderProducts();
         });
@@ -389,75 +322,82 @@
     }
 
     function renderProducts() {
-      const grid = document.getElementById("products-grid");
-      const empty = document.getElementById("empty-state");
-      const countEl = document.getElementById("product-count");
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      const q = searchQuery.trim().toLowerCase();
 
-      const filtered = allProducts.filter(item => {
-        const matchesCat = activeCategory === "All" || item.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q) ||
-          item.duration.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
+      const filtered = allProducts.filter((item) => {
+        const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
+        if (!matchesCategory) return false;
+        if (!q) return true;
+
+        const haystack = [
+          item.name,
+          item.category,
+          item.duration,
+          item.feature_1,
+          item.feature_2,
+          item.status
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
       });
 
-      countEl.textContent = `Showing ${filtered.length} of ${allProducts.length} items`;
-
-      if (!filtered.length) {
+      if (filtered.length === 0) {
         grid.innerHTML = "";
-        empty.classList.remove("hidden");
+        emptyState.classList.remove("hidden");
         return;
       }
 
-      empty.classList.add("hidden");
+      emptyState.classList.add("hidden");
 
       grid.innerHTML = filtered.map((item, index) => {
         const style = STYLE_MAP[index % STYLE_MAP.length];
         const finalPrice = enforcePriceAbove2000(item.price_etb);
         const isOutOfStock = String(item.status || "").toLowerCase().includes("out");
-        const orderText = encodeURIComponent(`Hello, I want to buy ${item.name} (${item.duration}) - ${formatETB(finalPrice)}`);
-        const usdPart = item.usd_label ? `<span class="text-xs font-medium text-slate-500 dark:text-slate-400"> / ${item.usd_label}</span>` : "";
+        const orderText = encodeURIComponent(
+          `Hello, I want to buy ${item.name} (${item.duration}) - ${formatETB(finalPrice)}`
+        );
+        const usdPart = item.usd_label
+          ? ` <span class="text-xs font-medium text-slate-500 dark:text-slate-400">(${escapeHtml(item.usd_label)})</span>`
+          : "";
 
         return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col justify-between overflow-hidden">
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
             <div class="p-6">
-              <div class="flex items-start justify-between gap-2 mb-4">
-                <div class="h-12 w-12 rounded-xl border flex items-center justify-center text-2xl ${style.bg}">
+              <div class="mb-4 flex items-start justify-between gap-2">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border text-xl ${style.bg}">
                   <i class="fa-solid ${style.icon}"></i>
                 </div>
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                   isOutOfStock
-                    ? "bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300"
-                    : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
+                    ? "bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300"
+                    : "border border-emerald-200/70 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300"
                 }">
                   ${isOutOfStock ? "Out of Stock" : "Available"}
                 </span>
               </div>
 
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${item.name}</h2>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1 mb-4">
-                <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md ${style.badge}">${item.duration}</span>
-                <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.category}</span>
+              <h3 class="text-lg font-bold leading-snug text-slate-900 dark:text-white">${escapeHtml(item.name)}</h3>
+              <div class="mt-1.5 mb-4 flex flex-wrap items-center gap-1.5">
+                <span class="inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${style.badge}">${escapeHtml(item.duration)}</span>
+                <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(item.category)}</span>
               </div>
 
               <div class="mb-4">
-                <span class="text-2xl font-black text-slate-950 dark:text-white">${formatETB(finalPrice)}</span>
-                ${usdPart}
+                <span class="text-2xl font-black text-slate-950 dark:text-white">${formatETB(finalPrice)}</span>${usdPart}
               </div>
 
-              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
-                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ${item.feature_1}</li>
-                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ${item.feature_2}</li>
+              <ul class="space-y-2 border-t border-slate-100 pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i><span>${escapeHtml(item.feature_1)}</span></li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i><span>${escapeHtml(item.feature_2)}</span></li>
               </ul>
             </div>
 
             <div class="p-6 pt-0">
               <a href="https://t.me/AccessProET?text=${orderText}" target="_blank" rel="noopener noreferrer"
-                 class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-medium py-2.5 px-4 rounded-xl text-sm transition shadow-xs">
-                <i class="fa-solid fa-cart-shopping text-xs"></i> Order Now
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 transition">
+                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                <span>Order Now</span>
               </a>
             </div>
           </div>
@@ -465,10 +405,16 @@
       }).join("");
     }
 
+    function syncThemeIcon() {
+      const icon = document.getElementById("theme-icon");
+      const isDark = document.documentElement.classList.contains("dark");
+      icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    }
+
     async function loadGoogleSheetIfConfigured() {
       const statusEl = document.getElementById("sheet-status");
       if (!GOOGLE_SHEET_CSV_URL) {
-        statusEl.textContent = "Catalog mode: Built-in list active (all prices set above 2,000 ETB). Link a published Google Sheet CSV URL in the script to update prices without code edits.";
+        statusEl.textContent = "Catalog mode: Built-in list active (all prices set above 2,000 ETB). Link a published Google Sheet CSV for live updates.";
         return;
       }
 
@@ -480,12 +426,18 @@
         if (sheetItems.length > 0) {
           allProducts = sheetItems;
           statusEl.textContent = `Synced live from Google Sheets (${sheetItems.length} products).`;
+          renderCategoryTabs();
           renderProducts();
         }
       } catch (err) {
         statusEl.textContent = "Using built-in catalog fallback (could not reach Google Sheet).";
       }
     }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      syncThemeIcon();
+    });
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
